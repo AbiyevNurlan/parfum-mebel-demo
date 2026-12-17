@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120a06">
+<title>Xatirənin ətri — NOVÉRA (demo)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/shop.css">
+<style>:root{--bg:#120a06;--ink:#fff6ec;--accent:#c9731f}</style>
+<link rel="stylesheet" href="../assets/min.css">
+<style>
+.memory{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#120a06;color:#fff6ec}
+.scenes{position:absolute;inset:0}
+.scenes img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scenes img.on{animation:drift 14s var(--ease) forwards}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.memory:after{content:"";position:absolute;inset:0;background:linear-gradient(#000a 0,#0002 22%,#0003 42%,#000d 80%,#000f);pointer-events:none}
+.moments,.story{position:relative;z-index:1}
+.moments{position:absolute;top:64px;left:0;right:0;display:flex;gap:22px;overflow-x:auto;padding:8px 18px;scrollbar-width:none}
+.moments button{flex:none;background:none;border:0;border-bottom:1px solid transparent;color:inherit;font:400 12px Manrope,sans-serif;padding:8px 0;opacity:.65;cursor:pointer}
+.moments button[aria-pressed=true]{opacity:1;border-color:currentColor}
+.story{padding:150px 18px 34px;max-width:620px;text-shadow:0 1px 14px #000a}
+.story h1{font-size:clamp(30px,8.5vw,64px)!important;line-height:1.15!important;margin:10px 0 14px}
+.story p{margin:0 0 14px;line-height:1.6;font-weight:400}
+.story ul{list-style:none;margin:0 0 18px;padding:0}
+.story li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff2e;font-size:13px;line-height:1.45}
+.story li img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+.story .actions button:not(.main){color:inherit;border-color:#ffffff80}
+.story .actions button.main{color:#120a06;text-shadow:none}
+.story .rise>*{animation:rise .9s var(--ease) both;animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.scenes img.on,.story .rise>*{animation:none}}
+</style>
+</head>
+<body>
+<main class="memory">
+<div class="scenes" aria-hidden="true"></div>
+<nav class="moments" aria-label="An seçimi"></nav>
+<div class="story" aria-live="polite"><p class="kicker">Xatirənin ətri</p><h1>Hansı anı<br>saxlamaq istəyirsən?</h1><p>Bir an seç. Onun işığını, havasını və ətrini göstərək.</p></div>
+</main>
+<script src="data.js"></script>
+<script src="../assets/shop.js"></script>
+<script src="../assets/min.js"></script>
+<script src="memory.js"></script>
+</body>
+</html>

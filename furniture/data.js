@@ -12,6 +12,10 @@ window.SHOP = {
    "Jurnal"
   ],
   [
+   "room.html",
+   "Otağında gör"
+  ],
+  [
    "catalog.html",
    "Kataloq"
   ],
@@ -408,11 +412,7 @@ window.SHOP = {
    "price": 160,
    "material": "Narıncı metal",
    "text": "Oynaqlı qollu lampa.",
-   "dim": [
-    62,
-    41,
-    88
-   ],
+   "dim": [20, 61, 89],
    "img": "https://cdn.polyhaven.com/asset_img/primary/desk_lamp_arm_01.png?height=760",
    "gltf": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/desk_lamp_arm_01/desk_lamp_arm_01_2k.gltf",
    "include": {

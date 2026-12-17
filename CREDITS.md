@@ -30,3 +30,15 @@ GSAP 3.12.5 + ScrollTrigger (GSAP standard license), Lenis 1.1.18 (MIT), Unbound
 Mebel məhsul şəkilləri Poly Haven CC0 modellərinin renderləridir (foto deyil), 3D baxış 2K glTF: sofa_02, sofa_03, Sofa_01, painted_wooden_sofa, ArmChair_01, modern_arm_chair_01, mid_century_lounge_chair, dining_chair_02, gallinera_chair, dining_table, modern_coffee_table_01, coffee_table_round_01, side_table_01, modern_wooden_cabinet, drawer_cabinet, wooden_display_shelves_01, modern_ceiling_lamp_01, desk_lamp_arm_01, Ottoman_01, ceramic_vase_01.
 Əlavə ətir fotoları (Unsplash License): 1733660227163-01bc46e0d7d7, 1617661338085-d1ec6a89a6d8, 1703485393247-b90b4424a1b4. Qalanları yuxarıdakı siyahıdadır.
 Ad, qiymət, material təsviri, not tərkibi, çatdırılma şərtləri uydurma demo məzmunudur.
+
+## Xatirənin ətri səhnələri (Unsplash License, https://unsplash.com/license)
+- Yağışdan sonra Bakı: https://unsplash.com/photos/cobblestone-street-with-old-buildings-and-modern-skyscraper-en5mVGMcq7U (@leyla21m)
+- Nənənin bağı (illüstrativ bağ fotosu): https://unsplash.com/photos/a-garden-filled-with-lots-of-different-types-of-flowers-bbRhgPvnmko (@anniespratt)
+- İlk görüş: https://unsplash.com/photos/man-and-woman-sitting-on-chair-in-front-of-table-during-sunset-jKaznAY9iAo (@yiannifive)
+- Dəniz kənarında gecə: https://unsplash.com/photos/full-moon-over-the-body-of-water-URLlQPnfG6Y (@javardh)
+- Qış axşamı: https://unsplash.com/photos/black-fire-place-with-fire-ljnWGE2IlEo (@dominikhofbauer)
+- Yay səhəri: https://unsplash.com/photos/green-trees-under-white-sky-during-daytime-nfBhX-G90g0 (@ashleighjoyphotography)
+
+## Otağında gör
+- Google model-viewer 4.0.0 (Apache-2.0): https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js
+- 3D modellər: yuxarıdakı Poly Haven modelləri (CC0). İstifadəçinin otaq şəkli brauzerdən kənara göndərilmir.

@@ -12,6 +12,10 @@ window.SHOP = {
    "Film"
   ],
   [
+   "memory.html",
+   "Xatirənin ətri"
+  ],
+  [
    "catalog.html",
    "Kolleksiya"
   ],

@@ -71,6 +71,24 @@
 
   const card = (p) => `<article class="item${S.key === 'll' ? ' contain' : ''}"><a class="pic" href="product.html?id=${p.id}"><img src="${pic(p, 600, 750)}" alt="${p.name}" loading="lazy"></a><button class="heart" data-fav="${p.id}" aria-label="${p.name}: seçilmişlərə"></button><a href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p>${p.cat} · ${money(p.price)}</p></article>`;
 
+  // --- 3D model: Poly Haven tekstura və .bin fayllarının tam ünvanları ---
+  window.modelURL = async (p) => {
+    await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js');
+    const r = await fetch(p.gltf);
+    if (!r.ok) throw new Error(`model ${r.status}`);
+    const g = await r.json();
+    const byName = Object.fromEntries(Object.entries(p.include).map(([n, u]) => [n.split('/').pop(), u]));
+    [...g.buffers, ...(g.images || [])].forEach((x) => { x.uri = byName[x.uri.split('/').pop()] || new URL(x.uri, p.gltf).href; });
+    return URL.createObjectURL(new Blob([JSON.stringify(g)], { type: 'model/gltf+json' }));
+  };
+  // scene-viewer yoxdur: o, açıq HTTPS model ünvanı tələb edir, buradakı model isə brauzerdə yığılır (blob:)
+  window.viewerFor = (p, src) => {
+    const v = document.createElement('model-viewer');
+    Object.entries({ 'camera-controls': '', 'auto-rotate': '', 'touch-action': 'pan-y', 'shadow-intensity': '1', 'environment-image': 'neutral', ar: '', 'ar-modes': 'webxr quick-look', 'ar-scale': 'fixed', alt: `${p.name} 3D`, src }).forEach(([a, val]) => v.setAttribute(a, val));
+    v.innerHTML = '<button slot="ar-button" class="ar-go">Otağında gör (AR)</button>';
+    return v;
+  };
+
   // --- kataloq ---
   const grid = $('#grid');
   if (grid) {
@@ -108,7 +126,7 @@
     pdp.className = `pdp${furniture ? ' contain' : ''}`;
     pdp.innerHTML = `<div><div class="stage2" id="stage"></div><div class="thumbs">${shots.map((u, i) => `<button data-shot="${i}" aria-label="Şəkil ${i + 1}"><img src="${url(u, 160, 160)}" alt="" loading="lazy"></button>`).join('')}${furniture ? '<button data-shot="3d">3D</button>' : ''}</div></div>
     <div class="info"><p class="kicker" style="padding:0"><a href="catalog.html?cat=${encodeURIComponent(p.cat)}">${p.cat}</a></p><h1>${p.name}</h1><p>${p.text}</p><p class="price2">${money(p.price)}</p>
-    <div class="actions"><button class="main" data-add="${p.id}">Səbətə at</button><button data-fav="${p.id}"></button></div>
+    <div class="actions"><button class="main" data-add="${p.id}">Səbətə at</button><button data-fav="${p.id}"></button>${furniture ? `<a href="room.html?id=${p.id}">Otağında gör</a>` : ''}</div>
     ${furniture ? `<dl><dt>Eni</dt><dd>${p.dim[0]} sm</dd><dt>Dərinliyi</dt><dd>${p.dim[1]} sm</dd><dt>Hündürlüyü</dt><dd>${p.dim[2]} sm</dd><dt>Material</dt><dd>${p.material}</dd></dl><p class="demo-note">Ölçülər 3D modelin ölçüləridir, material onun görünüşünə görə yazılıb.</p>`
     : `<div class="pyr">${notes.map(([t, l]) => l.map((n) => `<div><img src="${url(n[0], 160, 160)}" alt=""><span><b>${t}</b><br>${n[1]}</span></div>`).join('')).join('')}</div><dl><dt>Həcm</dt><dd>50 ml</dd><dt>Ailə</dt><dd>${p.cat}</dd></dl>`}</div>`;
     const stage = $('#stage');
@@ -135,15 +153,7 @@
       }
       stage.textContent = '3D yüklənir…'; stage.style.color = '#17110d';
       try {
-        if (!viewer) {
-          await import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js');
-          const g = await (await fetch(p.gltf)).json();
-          // tekstura və .bin fayllarının tam ünvanları
-          const byName = Object.fromEntries(Object.entries(p.include).map(([n, u]) => [n.split('/').pop(), u]));
-          [...g.buffers, ...(g.images || [])].forEach((x) => { x.uri = byName[x.uri.split('/').pop()] || new URL(x.uri, p.gltf).href; });
-          viewer = document.createElement('model-viewer');
-          Object.entries({ 'camera-controls': '', 'auto-rotate': '', 'touch-action': 'pan-y', 'shadow-intensity': '1', 'environment-image': 'neutral', alt: `${p.name} 3D`, src: URL.createObjectURL(new Blob([JSON.stringify(g)], { type: 'model/gltf+json' })) }).forEach(([a, v]) => viewer.setAttribute(a, v));
-        }
+        if (!viewer) viewer = window.viewerFor(p, await window.modelURL(p));
         if (stage.dataset.k === '3d') { stage.textContent = ''; stage.append(viewer); }
       } catch (e) { console.error(e); stage.textContent = '3D model yüklənmədi'; }
     }
