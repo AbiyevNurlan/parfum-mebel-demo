@@ -116,7 +116,23 @@
     async function show(k) {
       document.querySelectorAll('[data-shot]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.shot === String(k)));
       stage.dataset.k = k;
-      if (k !== '3d') { stage.innerHTML = `<img src="${url(shots[k], 1100, 1375)}" alt="${p.name}">`; return; }
+      if (k !== '3d') {
+        const next = new Image();
+        next.src = url(shots[k], 1100, 1375); next.alt = p.name;
+        const old = stage.querySelector('img');
+        if (!old) { stage.textContent = ''; stage.append(next); return; }
+        try { await next.decode(); } catch { /* yenə də göstər */ }
+        if (stage.dataset.k !== String(k)) return;
+        stage.append(next);
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const frames = furniture
+          ? [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }]
+          : [{ opacity: 0, filter: 'brightness(1.8) blur(14px)' }, { opacity: 1, filter: 'brightness(1) blur(0px)' }];
+        if (furniture) old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: still ? 1 : 900, fill: 'forwards' });
+        const done = () => { while (stage.firstChild && stage.firstChild !== next) stage.firstChild.remove(); };
+        next.animate(frames, { duration: still ? 1 : 900, easing: 'cubic-bezier(.22,1,.36,1)' }).finished.then(done, done);
+        return;
+      }
       stage.textContent = '3D yüklənir…'; stage.style.color = '#17110d';
       try {
         if (!viewer) {

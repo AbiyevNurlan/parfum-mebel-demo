@@ -24,14 +24,14 @@
         vec2 q=vec2(v.x*r,v.y)*2.6;
         float m=n(q+t*.12)*.65+n(q*2.3-t*.18)*.35;
         float k=p*1.6-.3;
-        float mask=smoothstep(m-.09,m+.09,k);
+        float mask=smoothstep(m-.3,m+.3,k);
         vec2 d=vec2(n(q+4.2)-.5,n(q+9.1)-.5);
         float wave=sin(p*3.14159);
-        vec2 ua=(v-.5)/(1.+p*.3+.02+.02*sin(t*.3))+.5+d*wave*.28*p;
-        vec2 ub=(v-.5)/(1.+(1.-p)*.3+.02+.02*sin(t*.3))+.5-d*wave*.28*(1.-p);
+        vec2 ua=(v-.5)/(1.+p*.3+.02+.02*sin(t*.3))+.5+d*wave*.12*p;
+        vec2 ub=(v-.5)/(1.+(1.-p)*.3+.02+.02*sin(t*.3))+.5-d*wave*.12*(1.-p);
         vec3 a=texture2D(A,cover(ua,ra)).rgb,b=texture2D(B,cover(ub,rb)).rgb;
         vec3 c=mix(a,b,mask);
-        c+=(a+b)*.5*wave*smoothstep(.5,0.,abs(mask-.5))*.55;
+        c+=(a+b)*.5*wave*smoothstep(.5,0.,abs(mask-.5))*.22;
         gl_FragColor=vec4(c,1.);
       }`));
     gl.linkProgram(prog);
