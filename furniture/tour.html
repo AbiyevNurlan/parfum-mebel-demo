@@ -35,8 +35,9 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #status{position:fixed;z-index:6;left:18px;top:120px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;text-shadow:0 1px 6px #000}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<link rel="stylesheet" href="../assets/shop.css">
 </head>
-<body>
+<body data-page="tour">
 <canvas id="view" aria-label="Otağın 360 dərəcə görüntüsü. Ətrafa baxmaq üçün sürüşdürün və ya ox düymələrindən istifadə edin." tabindex="0"></canvas>
 <header class="top"><a href="index.html"><b>← LINDEN&amp;LOAM</b></a><nav><a href="index.html#studio">Divana bax</a></nav></header>
 <div class="name"><p class="kicker">Evi gəz</p><h1 id="room"></h1></div>
@@ -45,6 +46,8 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 <div id="map" class="glass"></div>
 <div class="bar" id="bar"><button class="glass" id="gyro" aria-pressed="false" hidden>Giroskop</button></div>
 <div id="card" class="glass" role="dialog" aria-label="Məhsul kartı"><button class="x" aria-label="Bağla">×</button><h2></h2><p></p><strong></strong><div class="row"><button id="near">Yaxın bax</button><a href="index.html#studio">3D studiya</a></div></div>
+<script src="data.js"></script>
+<script src="../assets/shop.js"></script>
 <script type="module" src="tour.js"></script>
 </body>
 </html>

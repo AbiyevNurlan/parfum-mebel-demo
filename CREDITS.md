@@ -25,3 +25,8 @@ sofa_02, sofa_03, Sofa_01, mid_century_lounge_chair, modern_arm_chair_01 (2K glT
 ## Kitabxanalar və şriftlər
 three.js 0.160.0 (MIT), @google/model-viewer 4.0.0 (Apache-2.0),
 GSAP 3.12.5 + ScrollTrigger (GSAP standard license), Lenis 1.1.18 (MIT), Unbounded və Manrope (SIL OFL). Foto keçid şeyderi layihə üçün yazılıb. Səhifələrarası keçid: brauzerin View Transitions API-si.
+
+## Kataloq mediası
+Mebel məhsul şəkilləri Poly Haven CC0 modellərinin renderləridir (foto deyil), 3D baxış 2K glTF: sofa_02, sofa_03, Sofa_01, painted_wooden_sofa, ArmChair_01, modern_arm_chair_01, mid_century_lounge_chair, dining_chair_02, gallinera_chair, dining_table, modern_coffee_table_01, coffee_table_round_01, side_table_01, modern_wooden_cabinet, drawer_cabinet, wooden_display_shelves_01, modern_ceiling_lamp_01, desk_lamp_arm_01, Ottoman_01, ceramic_vase_01.
+Əlavə ətir fotoları (Unsplash License): 1733660227163-01bc46e0d7d7, 1617661338085-d1ec6a89a6d8, 1703485393247-b90b4424a1b4. Qalanları yuxarıdakı siyahıdadır.
+Ad, qiymət, material təsviri, not tərkibi, çatdırılma şərtləri uydurma demo məzmunudur.
