@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8892b">
+<title>NOVÉRA — Dərinin işığı (demo)</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--bg:#120a06;--ink:#fff6ec;--accent:#e8892b}
+.film{height:720svh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#4a2008}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.stage .slide{opacity:0}.stage .slide:first-child{opacity:1;view-transition-name:perfume}
+.veil{position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0000 50%);pointer-events:none}
+.cap{position:absolute;left:18px;right:18px;bottom:max(38px,env(safe-area-inset-bottom));pointer-events:none;visibility:hidden;transition:visibility 0s .5s}
+.cap.on{visibility:visible;transition:none}
+.cap>*{overflow:hidden;padding:.16em 0 .08em}
+.cap span{display:block;transform:translateY(115%);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.cap.on span{transform:none;transition-delay:.08s}
+.cap h1,.cap h2{font-size:clamp(46px,15.5vw,190px);font-weight:700;margin:0 0 4px;line-height:1.04}
+.cap h1{font-size:clamp(40px,12.5vw,170px)}
+.progress{position:absolute;left:18px;right:18px;bottom:max(18px,env(safe-area-inset-bottom));height:2px;background:#fff3}.progress b{display:block;height:100%;background:#fff;transform-origin:0 0;transform:scaleX(0)}
+.marquee{display:flex;background:var(--accent);color:#120a06;overflow:hidden;white-space:nowrap;padding:16px 0}
+.marquee div{flex:none;animation:run 14s linear infinite;font:700 26px Unbounded;text-transform:uppercase;letter-spacing:-.02em}
+@keyframes run{to{transform:translateX(-100%)}}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.shot{position:relative;height:100svh;overflow:hidden;background:#3a1408}
+.shot .word{position:absolute;left:18px;right:18px;bottom:28px;font:700 clamp(34px,11vw,120px)/.95 Unbounded;text-transform:uppercase;letter-spacing:-.05em;color:#fff;text-shadow:0 4px 30px #000a}
+@media(max-width:700px){.duo{grid-template-columns:1fr}.shot{height:82svh}}
+.shop{padding:64px 0 32px}.shop h2{font-size:clamp(34px,11vw,110px);padding:0 18px 24px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px 20px;scroll-padding:18px;scrollbar-width:none}
+.card{flex:0 0 min(80vw,440px);scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--c);color:#fff}
+.card img{position:static;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover}
+.card div{padding:20px}.card h3{font-size:34px;margin-bottom:8px}.card .kicker{margin-top:14px}
+footer{padding:28px 18px;font-size:12px;opacity:.6}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.cap span{transition:none}}.worlds{padding:64px 0 24px;max-width:640px;margin:0 auto}.worlds .head{padding:0 18px}.worlds h2{font-size:clamp(32px,10vw,72px);margin-top:10px}
+.wtabs{display:flex;gap:8px;padding:20px 18px 14px}.wtabs button{flex:1;min-height:46px;border-radius:99px;border:1px solid #fff4;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.wtabs button[aria-pressed=true]{background:var(--ink);color:#120a06}
+.play{position:relative;aspect-ratio:4/5;overflow:hidden;background:#3a1a0a;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.play img,.play canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:none}
+.play canvas{pointer-events:none}#ripple{opacity:0}
+.hint{position:absolute;left:18px;top:16px;font-size:12px;text-shadow:0 1px 8px #000;pointer-events:none}
+#spray{position:absolute;right:16px;bottom:16px;width:84px;height:84px;border-radius:50%;background:#fff;color:#120a06;font:600 16px Unbounded;box-shadow:0 0 0 8px #fff3}
+#spray:active{transform:scale(.92)}
+.sub{padding:28px 18px 14px;font-size:20px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 18px}
+.notes button{text-align:left;font-size:12px;font-weight:600}.notes img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;margin-bottom:6px}
+.quiz{margin:36px 18px 0;padding:24px 20px;border-radius:24px;background:#ffffff0f;border:1px solid #fff2}.quiz h3{font-size:19px;margin:10px 0 16px}
+#opts{display:grid;gap:8px}#opts button{min-height:50px;padding:10px 16px;text-align:left;border-radius:14px;border:1px solid #fff4}
+.note{position:fixed;inset:0;z-index:40;background:#000;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.note.on{opacity:1;visibility:visible;transition:opacity .35s}
+.note img{width:100%;height:100%;object-fit:cover}
+.note div{position:absolute;left:0;right:0;bottom:0;padding:80px 18px max(32px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#000d)}.note h3{font-size:36px;margin-bottom:8px}
+.note>button{position:absolute;z-index:1;right:12px;top:12px;width:48px;height:48px;border-radius:50%;background:#000a;font-size:26px}
+</style>
+</head>
+<body>
+<header class="top"><a href="../index.html"><b>NOVÉRA</b></a><nav><a href="#worlds">Toxun</a><a href="#shop">Ətirlər</a><a href="../furniture/index.html">Mebel</a></nav></header>
+<main>
+<section class="film" aria-label="Kolleksiya filmi"><div class="stage"><img class="slide fill" data-id="photo-1601583844062-7487c80b56b7" data-color="#e8892b" data-crop="faces" alt="" crossorigin="anonymous" src="https://images.unsplash.com/photo-1601583844062-7487c80b56b7?auto=format&amp;q=65&amp;w=780&amp;h=1690&amp;fit=crop&amp;crop=faces" fetchpriority="high"><img class="slide fill" data-id="photo-1733660227168-444e3c751a1e" data-color="#e8892b" data-crop="entropy" alt=""><img class="slide fill" data-id="photo-1793479751676-af7cf1c2f5bf" data-color="#e8892b" data-crop="entropy" alt=""><img class="slide fill" data-id="photo-1684849937333-9bf9d80bd31d" data-color="#d3152f" data-crop="faces" alt=""><img class="slide fill" data-id="photo-1720423738890-37689a6f6b95" data-color="#d3152f" data-crop="entropy" alt=""><img class="slide fill" data-id="photo-1774907324089-72473a9f5770" data-color="#d3152f" data-crop="entropy" alt=""><img class="slide fill" data-id="photo-1636584947125-b4fbf456ed59" data-color="#93a52e" data-crop="faces" alt=""><img class="slide fill" data-id="photo-1716857591457-7d7fa45199c6" data-color="#93a52e" data-crop="entropy" alt=""><canvas aria-hidden="true"></canvas><div class="veil"></div><div class="cap on"><p class="kicker"><span>Kolleksiya 2026</span></p><h1><span>Dərinin<br>işığı</span></h1><p><span>Üç ətir. Üç rəng dünyası.</span></p></div><div class="cap"><p class="kicker"><span>01 · 145 ₼</span></p><h2><span>Ambre</span></h2><p><span>Ənbər, tonka, qızmış dəri.</span></p></div><div class="cap"><p class="kicker"><span>Ambre · maye</span></p><h2><span>Qızıl<br>damla</span></h2><p><span>22% ekstrakt. Səhərə qədər.</span></p></div><div class="cap"><p class="kicker"><span>02 · Rouge</span></p><h2><span>Qırmızı<br>gecə</span></h2><p><span>Qızılgül, qara istiot, dəri.</span></p></div><div class="cap"><p class="kicker"><span>132 ₼ · 50 ml</span></p><h2><span>Rouge</span></h2><p><span>Dolğun, cəsarətli, yaxın.</span></p></div><div class="cap"><p class="kicker"><span>Rouge · maye</span></p><h2><span>Məxməl<br>iz</span></h2><p><span>Albalı, rom və kəhrəba.</span></p></div><div class="cap"><p class="kicker"><span>03 · Vert</span></p><h2><span>Yaşıl<br>saat</span></h2><p><span>Vetiver, əncir yarpağı, nanə.</span></p></div><div class="cap"><p class="kicker"><span>138 ₼ · 50 ml</span></p><h2><span>Vert</span></h2><p><span>Kölgəli bağ, sərin ağac.</span></p></div><div class="progress" aria-hidden="true"><b></b></div></div></section>
+<section class="worlds" id="worlds"><div class="head"><p class="kicker">Ətir dünyaları</p><h2>Toxun,<br>sıx, hiss et</h2></div>
+<div class="wtabs" role="group" aria-label="Dünya seçimi"><button data-w="0" aria-pressed="true">Ambre</button><button data-w="1" aria-pressed="false">Rouge</button><button data-w="2" aria-pressed="false">Vert</button></div>
+<div class="play"><img id="wimg" alt="Ambre flakonu" crossorigin="anonymous"><canvas id="ripple" aria-hidden="true"></canvas><canvas id="mist" aria-hidden="true"></canvas><p class="hint">Şəklə toxunub barmağı gəzdirin</p><button id="spray">Sıx</button></div>
+<h3 class="sub">Notları kəşf et</h3><div class="notes" id="notes"></div>
+<div class="quiz" id="quiz"><p class="kicker">Qoxu testi</p><h3 id="q"></h3><div id="opts"></div></div></section>
+<div class="note" id="note" role="dialog" aria-label="Not"><button aria-label="Bağla">×</button><img alt=""><div><h3></h3><p></p></div></div>
+<div class="marquee" aria-hidden="true"><div>Ambre · Rouge · Vert ·&nbsp;</div><div>Ambre · Rouge · Vert ·&nbsp;</div><div>Ambre · Rouge · Vert ·&nbsp;</div></div>
+<div class="duo">
+<section class="shot" data-open><video class="fill" data-mixkit="51430" poster="https://assets.mixkit.co/videos/51430/51430-thumb-720-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><p class="word">Hərəkətdə<br>qal</p></section>
+<section class="shot" data-open><video class="fill" data-mixkit="51266" poster="https://assets.mixkit.co/videos/51266/51266-thumb-720-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><p class="word">İz<br>burax</p></section>
+</div>
+<section class="shop" id="shop"><h2>Seç<br>dünyanı</h2><div class="rail">
+<article class="card" style="--c:#9a5210"><img class="fill" src="https://images.unsplash.com/photo-1638295916768-459f6cf440bc?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1638295916768-459f6cf440bc?auto=format&amp;q=65&amp;w=480&amp;fit=max 480w, https://images.unsplash.com/photo-1638295916768-459f6cf440bc?auto=format&amp;q=65&amp;w=800&amp;fit=max 800w, https://images.unsplash.com/photo-1638295916768-459f6cf440bc?auto=format&amp;q=65&amp;w=1200&amp;fit=max 1200w" sizes="100vw" alt="Ambre flakonu" loading="lazy" ><div><h3>Ambre</h3><p>Ənbər · tonka · dəri</p><p class="kicker">145 ₼ · 50 ml</p></div></article>
+<article class="card" style="--c:#8e0f22"><img class="fill" src="https://images.unsplash.com/photo-1720423738890-37689a6f6b95?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1720423738890-37689a6f6b95?auto=format&amp;q=65&amp;w=480&amp;fit=max 480w, https://images.unsplash.com/photo-1720423738890-37689a6f6b95?auto=format&amp;q=65&amp;w=800&amp;fit=max 800w, https://images.unsplash.com/photo-1720423738890-37689a6f6b95?auto=format&amp;q=65&amp;w=1200&amp;fit=max 1200w" sizes="100vw" alt="Rouge flakonu" loading="lazy" ><div><h3>Rouge</h3><p>Qızılgül · istiot · rom</p><p class="kicker">132 ₼ · 50 ml</p></div></article>
+<article class="card" style="--c:#3f4a17"><img class="fill" src="https://images.unsplash.com/photo-1716857591457-7d7fa45199c6?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1716857591457-7d7fa45199c6?auto=format&amp;q=65&amp;w=480&amp;fit=max 480w, https://images.unsplash.com/photo-1716857591457-7d7fa45199c6?auto=format&amp;q=65&amp;w=800&amp;fit=max 800w, https://images.unsplash.com/photo-1716857591457-7d7fa45199c6?auto=format&amp;q=65&amp;w=1200&amp;fit=max 1200w" sizes="100vw" alt="Vert flakonu" loading="lazy" ><div><h3>Vert</h3><p>Vetiver · əncir · nanə</p><p class="kicker">138 ₼ · 50 ml</p></div></article>
+</div></section>
+</main>
+<footer>Demo: brend, ətir adları və qiymətlər uydurmadır. Fotolardakı flakon və modellər illüstrasiyadır, brendlə əlaqəsi yoxdur. Mənbələr: CREDITS.md.</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="../assets/site.js"></script>
+<script src="film.js"></script>
+<script src="worlds.js"></script>
+</body>
+</html>

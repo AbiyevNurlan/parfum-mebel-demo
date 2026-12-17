@@ -1,0 +1,16 @@
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.7s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img,video,canvas{display:block}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.04em;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.kicker{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:max(14px,env(safe-area-inset-top)) 18px 14px;color:#fff;background:linear-gradient(#0009,#0000)}
+.top b{font-family:Unbounded;font-weight:600;font-size:13px;letter-spacing:.08em}
+.top nav{display:flex;gap:18px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.top nav a{padding:8px 0}
+.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:14px 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}

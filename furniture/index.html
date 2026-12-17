@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#efe8de">
+<title>LINDEN &amp; LOAM — Jurnal №1 (demo)</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@300;500;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--bg:#efe8de;--ink:#1c1712;--accent:#b4532a}
+.cover{position:relative;height:100vh;height:100svh;overflow:hidden;color:#fff;background:#3a2c20}
+.cover>img{view-transition-name:home}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,#0000 60%)}
+.cover div{position:absolute;z-index:1;left:18px;right:18px;bottom:36px}
+.cover h1{font-size:clamp(52px,17vw,230px);font-weight:700;line-height:.9;margin:10px 0}
+.intro{padding:64px 18px 8px;font:300 clamp(24px,6.6vw,64px)/1.25 Unbounded;letter-spacing:-.03em;max-width:22em}
+.look{padding:48px 0 0}
+.look .head{padding:0 18px 18px;max-width:880px;margin:0 auto}.look h2{font-size:clamp(34px,10vw,110px);margin-top:8px}
+.frame{position:relative;aspect-ratio:4/5;background:#cdbfae;max-width:880px;margin:0 auto}
+.frame img{width:100%;height:100%;object-fit:cover}
+.spot{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;display:grid;place-items:center}
+.spot:before{content:"+";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fffffff0;color:#1c1712;font:400 20px/1 Manrope;box-shadow:0 2px 14px #0006;transition:transform .3s}
+.spot:after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid #fff;animation:ping 2.2s infinite}
+.spot[aria-expanded=true]:before{transform:rotate(45deg);background:var(--accent);color:#fff}
+@keyframes ping{from{transform:scale(1);opacity:1}to{transform:scale(1.8);opacity:0}}
+.sheet{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:30;max-width:420px;margin:0 auto;padding:20px;border-radius:22px;background:#1c1712;color:#fff;box-shadow:0 20px 60px #0006;transform:translateY(130%);visibility:hidden;transition:transform .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s}
+.sheet.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.sheet h3{font-size:19px;margin:0 40px 6px 0}.sheet p{opacity:.75;font-size:14px}.sheet strong{display:block;font:500 26px Unbounded;margin:12px 0 4px}
+.sheet .x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:24px}
+.hz{margin-top:64px;background:#1c1712;color:#efe8de}
+.hz .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.hz h2{font-size:clamp(30px,10vw,90px);padding:0 18px}
+.track{display:flex;gap:12px;padding:0 18px;width:max-content;will-change:transform}
+.track figure{width:min(78vw,520px);flex:none}
+.track .ph{position:relative;height:62svh;border-radius:18px;overflow:hidden;background:#3a2c20}
+.track figcaption{padding-top:10px;font-size:14px}
+.hz:not(.js) .pin{position:static;height:auto;padding:56px 0}.hz:not(.js) .track{width:auto;overflow-x:auto}
+.mat{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;background:#5a4634;box-shadow:0 -20px 40px #0005}
+.mat:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,#0000 60%)}
+.mat div{position:absolute;z-index:1;left:18px;right:18px;bottom:40px}.mat h2{font-size:clamp(46px,14vw,170px);margin:8px 0}
+.end{padding:90px 18px}.end h2{font-size:clamp(36px,11vw,130px)}
+footer{padding:28px 18px;font-size:12px;opacity:.65}
+@media(prefers-reduced-motion:reduce){.spot:after{animation:none}}.studio{background:#d8cdbf;padding:56px 0 32px}
+.studio .head{padding:0 18px}.studio h2{font-size:clamp(34px,11vw,110px);margin:8px 0 10px}.studio .head>p:last-child{font-size:14px;max-width:34em}
+model-viewer{display:block;width:100%;height:62svh;--poster-color:transparent;background:radial-gradient(ellipse at 50% 62%,#fbf8f3,#d8cdbf 70%)}
+model-viewer:not(:defined){background:#d8cdbf}
+.load{position:absolute;left:30%;right:30%;top:50%;height:2px;background:#1c171233}
+.studio .price{padding:8px 18px;font-size:12px}.studio strong{font:500 28px Unbounded;margin-right:8px}
+.views,.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 18px;scrollbar-width:none}
+.views button,.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #1c171255;font-size:12px;font-weight:600}
+.tabs button[aria-pressed=true]{background:#1c1712;color:#fff}
+</style>
+</head>
+<body>
+<header class="top"><a href="../index.html"><b>LINDEN&amp;LOAM</b></a><nav><a href="tour.html">Evi gəz</a><a href="#studio">Divana bax</a><a href="../perfume/index.html">Ətir</a></nav></header>
+<main>
+<header class="cover"><img class="fill" src="https://images.unsplash.com/photo-1753117034427-7fb3b1a08462?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1753117034427-7fb3b1a08462?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1753117034427-7fb3b1a08462?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1753117034427-7fb3b1a08462?auto=format&amp;q=65&amp;w=1600&amp;fit=max 1600w, https://images.unsplash.com/photo-1753117034427-7fb3b1a08462?auto=format&amp;q=65&amp;w=2400&amp;fit=max 2400w" sizes="100vw" alt="İşıqlı müasir qonaq otağı" fetchpriority="high" data-par><div><p class="kicker">Jurnal №1 · Qış</p><h1>Evdə<br>qal</h1><p>Yaşanan otaqlar. Toxunun və otağı alın.</p><a class="pill" href="tour.html" style="background:#fff;color:#1c1712">Evi 360° gəz →</a></div></header>
+<p class="intro">Mebel kataloqda yox, otağın içində seçilir.</p>
+<div id="looks">
+<section class="look"><div class="head"><p class="kicker">Otağı al · 01</p><h2>Günorta<br>işığı</h2></div>
+<div class="frame" data-open><img src="https://images.unsplash.com/photo-1691036561573-4b76998b60de?auto=format&amp;q=65&amp;w=900&amp;h=1125&amp;fit=crop&amp;crop=center" srcset="https://images.unsplash.com/photo-1691036561573-4b76998b60de?auto=format&amp;q=65&amp;w=780&amp;h=975&amp;fit=crop&amp;crop=center 780w, https://images.unsplash.com/photo-1691036561573-4b76998b60de?auto=format&amp;q=65&amp;w=1200&amp;h=1500&amp;fit=crop&amp;crop=center 1200w, https://images.unsplash.com/photo-1691036561573-4b76998b60de?auto=format&amp;q=65&amp;w=1800&amp;h=2250&amp;fit=crop&amp;crop=center 1800w" sizes="(max-width:880px) 100vw, 880px" alt="Günorta işığı" loading="lazy"><button class="spot" style="left:52%;top:76%" data-name="Dalğa divan" data-price="2 450 ₼" data-note="Krem parça, yumru gövdə, 240 sm" aria-label="Dalğa divan, 2 450 ₼"></button><button class="spot" style="left:63%;top:86%" data-name="Ada jurnal masası" data-price="620 ₼" data-note="Ağac ayaqlar, iki səviyyə" aria-label="Ada jurnal masası, 620 ₼"></button><button class="spot" style="left:86%;top:49%" data-name="Qatlı torşer" data-price="380 ₼" data-note="Büzməli abajur, qövs ayaq" aria-label="Qatlı torşer, 380 ₼"></button><button class="spot" style="left:49%;top:29%" data-name="Qrafika №4" data-price="190 ₼" data-note="Çərçivəli çap, 70×100 sm" aria-label="Qrafika №4, 190 ₼"></button></div></section>
+<section class="look"><div class="head"><p class="kicker">Otağı al · 02</p><h2>Uzun<br>süfrə</h2></div>
+<div class="frame" data-open><img src="https://images.unsplash.com/photo-1758565811572-22622d91c2e1?auto=format&amp;q=65&amp;w=900&amp;h=1125&amp;fit=crop&amp;crop=center" srcset="https://images.unsplash.com/photo-1758565811572-22622d91c2e1?auto=format&amp;q=65&amp;w=780&amp;h=975&amp;fit=crop&amp;crop=center 780w, https://images.unsplash.com/photo-1758565811572-22622d91c2e1?auto=format&amp;q=65&amp;w=1200&amp;h=1500&amp;fit=crop&amp;crop=center 1200w, https://images.unsplash.com/photo-1758565811572-22622d91c2e1?auto=format&amp;q=65&amp;w=1800&amp;h=2250&amp;fit=crop&amp;crop=center 1800w" sizes="(max-width:880px) 100vw, 880px" alt="Uzun süfrə" loading="lazy"><button class="spot" style="left:55%;top:68%" data-name="Meşə yemək masası" data-price="1 980 ₼" data-note="Tünd ağac, 8 nəfərlik" aria-label="Meşə yemək masası, 1 980 ₼"></button><button class="spot" style="left:80%;top:83%" data-name="Yumşaq stul" data-price="340 ₼" data-note="Zeytuni parça, ağac karkas" aria-label="Yumşaq stul, 340 ₼"></button><button class="spot" style="left:46%;top:60%" data-name="Keramika vaza" data-price="85 ₼" data-note="Mat krem" aria-label="Keramika vaza, 85 ₼"></button></div></section>
+<section class="look"><div class="head"><p class="kicker">Otağı al · 03</p><h2>Yaşıl<br>künc</h2></div>
+<div class="frame" data-open><img src="https://images.unsplash.com/photo-1618219944342-824e40a13285?auto=format&amp;q=65&amp;w=900&amp;h=1125&amp;fit=crop&amp;crop=center" srcset="https://images.unsplash.com/photo-1618219944342-824e40a13285?auto=format&amp;q=65&amp;w=780&amp;h=975&amp;fit=crop&amp;crop=center 780w, https://images.unsplash.com/photo-1618219944342-824e40a13285?auto=format&amp;q=65&amp;w=1200&amp;h=1500&amp;fit=crop&amp;crop=center 1200w, https://images.unsplash.com/photo-1618219944342-824e40a13285?auto=format&amp;q=65&amp;w=1800&amp;h=2250&amp;fit=crop&amp;crop=center 1800w" sizes="(max-width:880px) 100vw, 880px" alt="Yaşıl künc" loading="lazy"><button class="spot" style="left:17%;top:69%" data-name="Gül kreslo" data-price="890 ₼" data-note="Şaftalı məxmər, şırımlı arxa" aria-label="Gül kreslo, 890 ₼"></button><button class="spot" style="left:36%;top:70%" data-name="Qızılı yan masa" data-price="240 ₼" data-note="Metal gövdə" aria-label="Qızılı yan masa, 240 ₼"></button><button class="spot" style="left:22%;top:42%" data-name="Sütun lampa" data-price="310 ₼" data-note="Kətan abajur, isti işıq" aria-label="Sütun lampa, 310 ₼"></button><button class="spot" style="left:62%;top:66%" data-name="Bar rəfi" data-price="520 ₼" data-note="Qızılı çərçivə, açıq rəflər" aria-label="Bar rəfi, 520 ₼"></button></div></section>
+</div>
+<section class="hz"><div class="pin"><h2>Otaqlar</h2><div class="track"><figure><div class="ph"><img class="fill" src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1564078516393-cf04bd966897?auto=format&amp;q=65&amp;w=1400&amp;fit=max 1400w" sizes="100vw" alt="İki mərtəbə işıq" loading="lazy" ></div><figcaption>İki mərtəbə işıq</figcaption></figure><figure><div class="ph"><img class="fill" src="https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1599696848652-f0ff23bc911f?auto=format&amp;q=65&amp;w=1400&amp;fit=max 1400w" sizes="100vw" alt="Sakit tünd" loading="lazy" ></div><figcaption>Sakit tünd</figcaption></figure><figure><div class="ph"><img class="fill" src="https://images.unsplash.com/photo-1788025555394-86c7d29d1de8?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1788025555394-86c7d29d1de8?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1788025555394-86c7d29d1de8?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1788025555394-86c7d29d1de8?auto=format&amp;q=65&amp;w=1400&amp;fit=max 1400w" sizes="100vw" alt="Bir kreslo, bir axşam" loading="lazy" ></div><figcaption>Bir kreslo, bir axşam</figcaption></figure><figure><div class="ph"><img class="fill" src="https://images.unsplash.com/photo-1600488999806-8efb986d87b1?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1600488999806-8efb986d87b1?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1600488999806-8efb986d87b1?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1600488999806-8efb986d87b1?auto=format&amp;q=65&amp;w=1400&amp;fit=max 1400w" sizes="100vw" alt="Süfrə başında" loading="lazy" ></div><figcaption>Süfrə başında</figcaption></figure><figure><div class="ph"><img class="fill" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;q=65&amp;w=1400&amp;fit=max 1400w" sizes="100vw" alt="Meşəyə açılan pəncərə" loading="lazy" ></div><figcaption>Meşəyə açılan pəncərə</figcaption></figure></div></div></section>
+<div>
+<article class="mat"><img class="fill" src="https://images.unsplash.com/photo-1686510347470-0e36eb055a30?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1686510347470-0e36eb055a30?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1686510347470-0e36eb055a30?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1686510347470-0e36eb055a30?auto=format&amp;q=65&amp;w=1600&amp;fit=max 1600w" sizes="100vw" alt="Bukle" loading="lazy" ><div><p class="kicker">Material 01</p><h2>Bukle</h2><p>İlgəkli toxuma. Toxunanda isti.</p></div></article>
+<article class="mat"><img class="fill" src="https://images.unsplash.com/photo-1716295177956-420a647c83ac?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1716295177956-420a647c83ac?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1716295177956-420a647c83ac?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1716295177956-420a647c83ac?auto=format&amp;q=65&amp;w=1600&amp;fit=max 1600w" sizes="100vw" alt="Dəri" loading="lazy" ><div><p class="kicker">Material 02</p><h2>Dəri</h2><p>Tikişi görünən, illərlə gözəlləşən.</p></div></article>
+<article class="mat"><img class="fill" src="https://images.unsplash.com/photo-1761639383864-c66c87864df6?auto=format&amp;q=65&amp;w=900&amp;fit=max" srcset="https://images.unsplash.com/photo-1761639383864-c66c87864df6?auto=format&amp;q=65&amp;w=640&amp;fit=max 640w, https://images.unsplash.com/photo-1761639383864-c66c87864df6?auto=format&amp;q=65&amp;w=900&amp;fit=max 900w, https://images.unsplash.com/photo-1761639383864-c66c87864df6?auto=format&amp;q=65&amp;w=1600&amp;fit=max 1600w" sizes="100vw" alt="Daş" loading="lazy" ><div><p class="kicker">Material 03</p><h2>Daş</h2><p>Hər lövhənin damarı ayrıdır.</p></div></article>
+</div>
+<section class="studio" id="studio"><div class="head"><p class="kicker">3D studiya</p><h2>Divana<br>bax</h2><p>Barmaqla fırladın, iki barmaqla yaxınlaşdırın. Bu modellər 360° otaqlardakı əşyaların özü deyil.</p></div>
+<model-viewer id="mv" alt="Divanın 3D modeli" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" shadow-intensity="1.2" shadow-softness=".9" environment-image="neutral" exposure="1" camera-orbit="25deg 75deg 105%" min-camera-orbit="auto auto 25%" min-field-of-view="12deg" loading="lazy" reveal="auto" interaction-prompt="none"><div slot="progress-bar" class="load"></div></model-viewer>
+<p class="price"><strong id="price">2 450 ₼</strong> <span>demo qiymət</span></p>
+<div class="views"><button data-orbit="25deg 75deg 105%" data-fov="auto">Ümumi</button><button data-orbit="0deg 70deg 55%" data-fov="18deg">Materiala yaxın</button><button data-orbit="90deg 80deg 105%" data-fov="auto">Yandan</button><button id="light" aria-pressed="false">İşıq: gündüz</button></div>
+<div class="tabs"><button data-id="sofa_02" data-price="2 450 ₼" aria-pressed="true">Divan “Tünd”</button><button data-id="sofa_03" data-price="2 780 ₼" aria-pressed="false">Divan “Klassik”</button><button data-id="Sofa_01" data-price="1 960 ₼" aria-pressed="false">Divan “Retro”</button><button data-id="mid_century_lounge_chair" data-price="1 180 ₼" aria-pressed="false">Kreslo “Orta əsr”</button><button data-id="modern_arm_chair_01" data-price="940 ₼" aria-pressed="false">Kreslo “Modern”</button></div></section>
+<section class="end"><h2>Sizin otaq<br>növbəti</h2><a class="pill" href="#looks">Otağı al →</a></section>
+</main>
+<div class="sheet" role="dialog" aria-label="Məhsul kartı"><button class="x" aria-label="Bağla">×</button><h3></h3><p></p><strong></strong><p>Demo məhsul · satış yoxdur</p></div>
+<footer>Demo: brend, məhsul və qiymətlər uydurmadır; fotolardakı əşyalar illüstrasiyadır. Mənbələr: CREDITS.md.</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="../assets/site.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<script src="look.js"></script>
+<script>
+(() => {
+  const mv = document.getElementById('mv');
+  const view = (o, f) => { mv.removeAttribute('auto-rotate'); mv.cameraOrbit = o; mv.fieldOfView = f; };
+  // Poly Haven glTF-də tekstura və .bin başqa qovluqlardadır: ünvanlar burada tam yazılır
+  const BIN = { sofa_02: '4k', sofa_03: '8k', Sofa_01: '4k', mid_century_lounge_chair: '8k', modern_arm_chair_01: '8k' };
+  const base = 'https://dl.polyhaven.org/file/ph-assets/Models/';
+  const cache = {};
+  let wanted = 'sofa_02';
+  async function show(id) {
+    wanted = id;
+    cache[id] ??= fetch(`${base}gltf/2k/${id}/${id}_2k.gltf`).then((x) => x.json()).then((g) => {
+      g.buffers.forEach((x) => { x.uri = `${base}gltf/${BIN[id]}/${id}/${x.uri}`; });
+      g.images.forEach((x) => { x.uri = `${base}jpg/2k/${id}/${x.uri.split('/').pop()}`; });
+      return URL.createObjectURL(new Blob([JSON.stringify(g)], { type: 'model/gltf+json' }));
+    });
+    try { const url = await cache[id]; if (wanted === id) mv.src = url; }
+    catch (e) { delete cache[id]; console.error(e); }
+  }
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); if (!mv.src) show(wanted); } }, { rootMargin: '100% 0px' }).observe(mv);
+  document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    show(b.dataset.id); document.getElementById('price').textContent = b.dataset.price;
+    view('25deg 75deg 105%', 'auto');
+  }));
+  document.querySelectorAll('[data-orbit]').forEach((b) => (b.onclick = () => view(b.dataset.orbit, b.dataset.fov)));
+  const l = document.getElementById('light');
+  l.onclick = () => {
+    const eve = l.getAttribute('aria-pressed') !== 'true';
+    l.setAttribute('aria-pressed', eve); l.textContent = eve ? 'İşıq: axşam' : 'İşıq: gündüz';
+    mv.exposure = eve ? .55 : 1; mv.style.filter = eve ? 'sepia(.25)' : '';
+  };
+})();
+</script>
+</body>
+</html>
